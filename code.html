@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transmission for Kyan ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Courier New', monospace;
+    background: linear-gradient(135deg,#0f172a,#020617);
+    color:#00ff99;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    text-align:center;
+    overflow:hidden;
+}
+
+.card{
+    width:700px;
+    max-width:90%;
+    padding:40px;
+    border:2px solid #00ff99;
+    border-radius:20px;
+    background:rgba(0,0,0,0.4);
+    backdrop-filter: blur(10px);
+    box-shadow:0 0 25px rgba(0,255,153,0.3);
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+p{
+    margin:15px 0;
+    line-height:1.6;
+}
+
+button{
+    padding:12px 28px;
+    margin:10px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+.yes{
+    background:#00ff99;
+    color:#000;
+}
+
+.no{
+    background:#334155;
+    color:white;
+}
+
+.heart{
+    font-size:100px;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.15);}
+    100%{transform:scale(1);}
+}
+
+.typing{
+    display:inline-block;
+    border-right:3px solid #00ff99;
+    animation:blink .7s infinite;
+}
+
+@keyframes blink{
+    50%{
+        border-color:transparent;
+    }
+}
+
+.final-result{
+    animation:fadeIn 2s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.small{
+    font-size:14px;
+    opacity:.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="app">
+
+<h1>📡 Identity Verification System</h1>
+
+<p>Incoming transmission detected...</p>
+
+<p>Are you Kyan?</p>
+
+<button class="yes" onclick="verifyKyan()">YES</button>
+<button class="no" onclick="notKyan()">NO</button>
+
+</div>
+
+<script>
+
+function notKyan(){
+    document.getElementById("app").innerHTML = `
+        <h1>❌ ACCESS DENIED</h1>
+        <p>Only Kyan may proceed.</p>
+    `;
+}
+
+function verifyKyan(){
+    document.getElementById("app").innerHTML = `
+        <h1>✅ Identity Verified</h1>
+        <p>Welcome, Kyan.</p>
+        <p>Are you curious about Grace's answer to your question?</p>
+
+        <button class="yes" onclick="showAnswer()">YES</button>
+        <button class="no" onclick="notCurious()">NO</button>
+    `;
+}
+
+function notCurious(){
+    document.getElementById("app").innerHTML = `
+        <h1>😔</h1>
+        <p>Okay then...</p>
+        <p>Transmission terminated.</p>
+    `;
+}
+
+async function showAnswer(){
+
+    document.getElementById("app").innerHTML = `
+        <h1>🔐 Accessing Grace's Response</h1>
+        <div id="loading"></div>
+    `;
+
+    const loading = document.getElementById("loading");
+
+    const steps = [
+        "Establishing secure connection...",
+        "Scanning chat history...",
+        "Analyzing effort...",
+        "Analyzing consistency...",
+        "Analyzing patience...",
+        "Analyzing sincerity...",
+        "Decrypting final response..."
+    ];
+
+    for(let step of steps){
+        loading.innerHTML += `<p>${step}</p>`;
+        await new Promise(resolve => setTimeout(resolve, 1000));
+    }
+
+    await new Promise(resolve => setTimeout(resolve, 1500));
+
+    document.getElementById("app").innerHTML = `
+        <div class="final-result">
+
+            <div class="heart">❤️</div>
+
+            <h2>FINAL TRANSMISSION RECEIVED</h2>
+
+            <br>
+
+            <p>After careful analysis...</p>
+            <p>Grace's answer is...</p>
+
+            <br>
+
+            <h1 style="font-size:55px;">
+                SHE SAYS YES!
+            </h1>
+
+            <br>
+
+            <p>✓ Connection Established</p>
+            <p>✓ Signal Strength: 100%</p>
+            <p>✓ Relationship Request Accepted</p>
+
+            <br>
+
+            <p class="small">
+                End of transmission.
+            </p>
+
+        </div>
+    `;
+}
+
+</script>
+
+</body>
+</html>
